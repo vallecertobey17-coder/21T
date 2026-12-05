@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21T</title>
+<meta name="description" content="21T: one section, one party. Officers, class board, memories, milestones and events. Student-made class-section site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Russo+One&family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sparks" aria-hidden="true"></canvas>
+<svg class="sprite" aria-hidden="true" width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="cbSideL" x1="0" x2="1"><stop offset="0" stop-color="#A9B8FF"/><stop offset=".25" stop-color="#8197F8"/><stop offset="1" stop-color="#5C72E6"/></linearGradient>
+    <linearGradient id="cbSideR" x1="0" x2="1"><stop offset="0" stop-color="#8FA2FA"/><stop offset=".3" stop-color="#6A80EE"/><stop offset="1" stop-color="#4A5FD2"/></linearGradient>
+    <linearGradient id="cbBody" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3048D8"/><stop offset=".55" stop-color="#2236B8"/><stop offset="1" stop-color="#16247C"/></linearGradient>
+    <linearGradient id="cbMarq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF38A"/><stop offset=".55" stop-color="#FFE500"/><stop offset="1" stop-color="#F5C800"/></linearGradient>
+    <linearGradient id="cbDeckTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E95FF"/><stop offset="1" stop-color="#5470F2"/></linearGradient>
+    <linearGradient id="cbDeckFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3E5AE6"/><stop offset="1" stop-color="#2A43C6"/></linearGradient>
+    <linearGradient id="cbLower" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2439BE"/><stop offset="1" stop-color="#101A68"/></linearGradient>
+    <linearGradient id="cbBezel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A3FCF"/><stop offset="1" stop-color="#18279A"/></linearGradient>
+    <radialGradient id="cbBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#C9D3FF"/><stop offset="1" stop-color="#6D80E0"/></radialGradient>
+    <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <radialGradient id="cbGlass" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#2F8BFF"/><stop offset=".55" stop-color="#1240D8"/><stop offset="1" stop-color="#071C70"/></radialGradient>
+  </defs>
+  <symbol id="cabinet" viewBox="0 0 800 1010">
+    <ellipse cx="400" cy="996" rx="390" ry="14" fill="#020617" opacity=".55"/>
+    <!-- body behind the side panels -->
+    <polygon points="100,40 700,40 700,190 655,250 655,560 730,690 730,990 70,990 70,690 145,560 145,250 100,190" fill="url(#cbBody)"/>
+    <!-- side panels (left lit, right shaded) -->
+    <polygon points="100,40 140,40 140,190 185,250 185,560 112,690 112,990 70,990 70,690 145,560 145,250 100,190" fill="url(#cbSideL)"/>
+    <polyline points="100,40 100,190 145,250 145,560 70,690 70,990" fill="none" stroke="#C7D2FF" stroke-width="4" stroke-linejoin="round"/>
+    <polygon points="700,40 660,40 660,190 615,250 615,560 688,690 688,990 730,990 730,690 655,560 655,250 700,190" fill="url(#cbSideR)"/>
+    <polyline points="700,40 700,190 655,250 655,560 730,690 730,990" fill="none" stroke="#9FB0FF" stroke-width="3" stroke-linejoin="round" opacity=".7"/>
+    <!-- marquee -->
+    <polygon points="140,40 660,40 660,54 140,54" fill="#FFF8C4"/>
+    <rect x="140" y="54" width="520" height="140" fill="url(#cbMarq)"/>
+    <polygon points="470,58 560,58 500,190 410,190" fill="#FFFFFF" opacity=".16"/>
+    <polygon points="580,58 610,58 550,190 520,190" fill="#FFFFFF" opacity=".12"/>
+    <rect x="140" y="194" width="520" height="10" fill="#14207A" opacity=".55"/>
+    <!-- screen bezel + glass -->
+    <rect x="183" y="244" width="434" height="344" rx="40" fill="url(#cbBezel)"/>
+    <rect x="185" y="246" width="430" height="340" rx="38" fill="none" stroke="#6F86F6" stroke-width="3" opacity=".8"/>
+    <rect x="205" y="265" width="390" height="300" rx="44" fill="url(#cbGlass)"/>
+    <!-- control deck -->
+    <polygon points="150,598 650,598 708,668 92,668" fill="url(#cbDeckTop)"/>
+    <polygon points="150,598 650,598 652,604 148,604" fill="#A9B8FF" opacity=".8"/>
+    <rect x="92" y="668" width="616" height="64" fill="url(#cbDeckFront)"/>
+    <rect x="92" y="728" width="616" height="6" fill="#141F78" opacity=".7"/>
+    <!-- joysticks -->
+    <g>
+      <ellipse cx="215" cy="640" rx="38" ry="11" fill="#0D1658"/><ellipse cx="215" cy="636" rx="30" ry="8" fill="#1C2470"/>
+      <rect x="209" y="588" width="12" height="50" rx="4" fill="#232A5C"/><circle cx="215" cy="580" r="26" fill="url(#cbBall)"/>
+    </g>
+    <g>
+      <ellipse cx="585" cy="640" rx="38" ry="11" fill="#0D1658"/><ellipse cx="585" cy="636" rx="30" ry="8" fill="#1C2470"/>
+      <rect x="579" y="588" width="12" height="50" rx="4" fill="#232A5C"/><circle cx="585" cy="580" r="26" fill="url(#cbBall)"/>
+    </g>
+    <!-- lower body + coin door -->
+    <rect x="112" y="734" width="576" height="256" fill="url(#cbLower)"/>
+    <rect x="322" y="792" width="156" height="118" rx="10" fill="#0B1458" stroke="#3E57DA" stroke-width="3"/>
+    <rect x="352" y="816" width="22" height="46" rx="4" fill="#FFE500"/><rect x="426" y="816" width="22" height="46" rx="4" fill="#FFE500"/>
+    <rect x="352" y="816" width="22" height="46" rx="4" fill="#FFE500" opacity=".55" style="filter:blur(6px)"/>
+    <g opacity=".95">
+      <polygon points="112,792 230,742 230,768 112,818" fill="#FFE500"/><polygon points="112,834 230,784 230,798 112,848" fill="#00F5FF"/>
+      <polygon points="688,792 570,742 570,768 688,818" fill="#FFE500"/><polygon points="688,834 570,784 570,798 688,848" fill="#00F5FF"/>
+      <polygon points="150,250 172,250 160,300 178,300 146,370 154,316 138,316" fill="#FFE500" opacity=".0"/>
+    </g>
+    <polygon points="78,720 104,720 92,760 108,760 82,820 88,776 74,776" fill="#FFE500"/>
+    <polygon points="722,720 696,720 708,760 692,760 718,820 712,776 726,776" fill="#FFE500"/>
+    <g class="neon" fill="none" stroke-linejoin="round" stroke-linecap="round" filter="url(#neonGlow)">
+      <polygon class="tube c" points="100,40 700,40 700,190 655,250 655,560 730,690 730,988 70,988 70,690 145,560 145,250 100,190" stroke="#00F5FF" stroke-width="5"/>
+      <rect class="tube y" x="140" y="40" width="520" height="160" rx="6" stroke="#FFE500" stroke-width="5"/>
+      <rect class="tube c2" x="183" y="244" width="434" height="344" rx="40" stroke="#5CE1FF" stroke-width="4"/>
+      <line class="tube y" x1="96" y1="668" x2="704" y2="668" stroke="#FFE500" stroke-width="4"/>
+      <line class="tube p" x1="150" y1="598" x2="650" y2="598" stroke="#FF38B8" stroke-width="3"/>
+      <rect class="tube y" x="322" y="792" width="156" height="118" rx="10" stroke="#FFE500" stroke-width="3"/>
+    </g>
+    <rect x="70" y="976" width="660" height="14" fill="#0A1250"/>
+  </symbol>
+</svg>
+
+<a class="sr" href="#about">Skip to content</a>
+
+<header class="top" id="top">
+  <div class="wrap row">
+    <a class="brand" href="#home"><img src="img/logo-sm.webp" alt="" width="360" height="352">21T</a>
+    <nav class="links" aria-label="Sections">
+      <a href="#about">About</a><a href="#officers">Officers</a><a href="#board">Class Board</a><a href="#memories">Memories</a>
+      <a href="#achievements">Achievements</a><a href="#recognitions">Recognitions</a><a href="#events">Events</a><a href="#wall">Freedom Wall</a>
+    </nav>
+    <button class="mode" id="modeBtn" hidden></button><button class="mode" id="adminBtn" hidden>Admin panel</button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Sections" hidden>
+  <a href="#about">About</a><a href="#officers">Officers</a><a href="#board">Class Board</a><a href="#memories">Memories</a>
+  <a href="#achievements">Achievements</a><a href="#recognitions">Recognitions</a><a href="#events">Events</a><a href="#wall">Freedom Wall</a>
+</nav>
+
+<main>
+  <section class="hero" id="home">
+    <div class="room" aria-hidden="true">
+      <div class="haze"></div><div class="lamp"></div><div class="bloom"></div>
+      <img class="vortex" src="img/vortex.webp" alt=""><img class="vortex v2" src="img/vortex.webp" alt="">
+      <div class="desk"></div>
+    </div>
+    <p class="room-title" aria-hidden="true">21T Class Arcade <span>·</span> Enter the next level</p>
+    <div class="cover">
+      <div class="cabinet-cover" id="stage">
+        <svg class="cab" viewBox="0 0 800 1010" role="img" aria-label="21T arcade cabinet"><use href="#cabinet"/></svg>
+        <div class="marquee"><p class="mq"><span class="w1">Different players.</span> <span class="w2">One party.</span></p></div>
+        <div class="screen" id="screen">
+          <div class="hud"><span>21T</span><span id="ay">A.Y. not added yet</span></div>
+          <img class="logo" id="logo" src="img/logo.webp" alt="21T logo" width="900" height="880">
+          <a class="start" href="#about">Press start</a>
+          <span class="scan" aria-hidden="true"></span>
+        </div>
+        <a class="abtn y" href="#board" aria-label="Open the class board"><span class="cap"></span></a>
+        <a class="abtn c" href="#memories" aria-label="See our memories"><span class="cap"></span></a>
+        <span class="plate p1" aria-hidden="true">Class board</span>
+        <span class="plate p2" aria-hidden="true">Memories</span>
+        <p class="insert" aria-hidden="true">Insert coin</p>
+        <canvas id="bolts" aria-hidden="true"></canvas>
+        <h1 class="sr">21T: Different players. One party.</h1>
+      </div>
+    </div>
+    <div class="floaters" aria-hidden="true">
+      <img class="fl d3" src="img/burst-zap.webp" alt="" style="--x:5%;--y:56%;--w:230px;--t:7s">
+      <img class="fl d3" src="img/vfx-wings.webp" alt="" style="--x:80%;--y:12%;--w:220px;--t:8s">
+      <img class="fl d3 nb" src="img/neon-star-a.webp" alt="" style="--x:84%;--y:60%;--w:190px;--t:6.5s">
+      <img class="fl d2" src="img/star-gold.webp" alt="" style="--x:15%;--y:16%;--w:130px;--t:5.5s">
+      <img class="fl d2" src="img/warning-skull.webp" alt="" style="--x:73%;--y:40%;--w:110px;--t:6s">
+      <img class="fl d2" src="img/vfx-crystal.webp" alt="" style="--x:20%;--y:38%;--w:150px;--t:7.5s">
+      <img class="fl d2" src="img/burst-wabam.webp" alt="" style="--x:68%;--y:74%;--w:170px;--t:6.8s">
+      <img class="fl d1" src="img/neon-star-b.webp" alt="" style="--x:30%;--y:10%;--w:70px;--t:5s">
+      <img class="fl d1" src="img/neon-star-c.webp" alt="" style="--x:64%;--y:8%;--w:64px;--t:5.8s">
+      <img class="fl d1" src="img/neon-tri-a.webp" alt="" style="--x:9%;--y:32%;--w:80px;--t:6.2s">
+      <img class="fl d1" src="img/neon-tri-b.webp" alt="" style="--x:90%;--y:36%;--w:46px;--t:4.8s">
+      <img class="fl d1" src="img/vfx-flame.webp" alt="" style="--x:27%;--y:70%;--w:90px;--t:6.4s">
+      <img class="fl d1" src="img/burst-woosh.webp" alt="" style="--x:78%;--y:86%;--w:120px;--t:7.2s">
+    </div>
+    <a class="start-cta" href="#about">Start</a>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap">
+      <div class="head reveal"><span class="cap">Who we are</span><h2>Welcome to the <em>21T</em> universe</h2></div>
+      <div class="about-grid">
+        <div class="card intro reveal" id="intro"></div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="values" id="values"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="officers">
+    <div class="wrap">
+      <div class="head reveal"><span class="cap" id="offCap">Party leaders</span><h2>Class <em>officers</em></h2><p>The ones keeping the section on track. Every classmate counts the same.</p></div>
+      <div id="officerList"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="board">
+    <div class="wrap">
+      <div class="head reveal"><span class="cap">Quest log</span><h2>Class <em>board</em></h2><p>Schedule, deadlines and announcements in one place. Times in <span id="tz"></span>.</p></div>
+      <div class="card board reveal">
+        <div class="tabs" role="tablist" aria-label="Class board">
+          <button role="tab" id="t-sched" aria-selected="true" aria-controls="boardBody">Schedule</button>
+          <button role="tab" id="t-dead" aria-selected="false" aria-controls="boardBody">Deadlines</button>
+          <button role="tab" id="t-ann" aria-selected="false" aria-controls="boardBody">Announcements</button>
+        </div>
+        <div id="boardBody" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="memories">
+    <div class="wrap">
+      <div class="head reveal"><span class="cap">Memory vault</span><h2>Our <em>memories</em></h2><p>Every chapter, saved. Shared only with everyone's okay.</p></div>
+      <div class="filters" id="memFilters"></div>
+      <div id="memList"></div>
+      <div class="addpics"><label class="btn ghost sm" for="pics">Preview your own photos</label><input class="sr" id="pics" type="file" accept="image/*" multiple>
+        <span>Previewed photos stay in this browser tab. Nothing is uploaded.</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="achievements">
+    <div class="wrap">
+      <div class="head reveal"><span class="cap">Trophy room</span><h2>Levels <em>cleared</em></h2><p>Milestones the whole class reached together.</p></div>
+      <div id="achList"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="recognitions">
+    <div class="wrap">
+      <div class="head reveal"><span class="cap">Hall of honors</span><h2>Academic <em>recognitions</em></h2><p>Dean's listers, awards, scholarships and competition wins. Every name here is listed only with that student's permission.</p></div>
+      <div class="filters" id="recFilters"></div>
+      <div id="recList"></div>
+
+    </div>
+  </section>
+
+  <section class="sec" id="events">
+    <div class="wrap">
+      <div class="head reveal"><span class="cap">Side quests</span><h2>Upcoming <em>events</em></h2><p>What's next for the section.</p></div>
+      <div class="filters" id="evFilters"></div>
+      <div id="evList"></div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="wall">
+    <div class="wrap">
+      <div class="head reveal"><span class="cap">Send a signal</span><h2>Freedom <em>wall</em></h2><p>Leave a message for the section. Notes are saved on this device only.</p></div>
+      <div class="wall-wrap">
+        <svg class="cabinet" viewBox="0 0 800 1010" aria-hidden="true"><use href="#cabinet"/></svg>
+        <form class="card wall-form reveal" id="wallForm">
+          <label class="lbl" for="wName">Name</label><input class="field" id="wName" maxlength="40" placeholder="Your name (or stay anonymous)">
+          <label class="lbl" for="wMsg">Message</label><textarea class="field" id="wMsg" placeholder="Write something nice…" required></textarea>
+          <div class="foot"><span class="count" id="wCount">0 / 280</span><button class="btn primary sm" type="submit">Post to the wall</button></div>
+        </form>
+      </div>
+      <div class="notes" id="notes"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot-main">
+  <div class="foot-bg" aria-hidden="true"></div>
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <img src="img/logo.webp" alt="21T logo" width="900" height="880">
+      <p class="quote">Game never over.<br><span>See you in the next level.</span></p>
+    </div>
+    <div>
+      <h3>Explore</h3>
+      <ul class="foot-links">
+        <li><a href="#about">About</a></li><li><a href="#officers">Officers</a></li><li><a href="#board">Class Board</a></li><li><a href="#memories">Memories</a></li>
+        <li><a href="#achievements">Achievements</a></li><li><a href="#recognitions">Recognitions</a></li><li><a href="#events">Events</a></li><li><a href="#wall">Freedom Wall</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <p id="footContact"></p>
+      <h3>Corrections</h3>
+      <p id="footFix"></p>
+    </div>
+  </div>
+  <div class="wrap foot-bar">
+    <span id="footAy">21T</span>
+    <span id="footOfficial"></span>
+    <span><a class="totop" id="adminLink" href="#admin" hidden>Admin panel · </a><a class="totop" href="#home">Back to top</a></span>
+  </div>
+  <p class="wrap credits">Some effect artwork used here is signed by its artists (including LIGHTSOUL). Confirm usage rights before sharing publicly.</p>
+</footer>
+
+<div class="admin-panel" id="adminPanel" role="dialog" aria-modal="true" aria-labelledby="admTitle" hidden>
+  <header class="adm-top">
+    <div class="wrap row">
+      <span class="brand"><img src="img/logo-sm.webp" alt="" width="480" height="469">21T <span id="admTitle">Admin panel</span></span><img src="img/neon-star-b.webp" alt="" style="width:30px;filter:drop-shadow(0 0 8px rgba(0,245,255,.6))">
+      <nav><a class="btn ghost sm" href="index.html#sample" target="_blank" rel="noopener">Preview sample design</a><button class="btn primary sm" id="adminClose">Back to site</button></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <p class="status" id="status" role="status">Connecting to the class database…</p>
+    <div class="layout"><nav class="side" id="side" aria-label="Content sections"></nav><section class="ed" id="ed" aria-live="polite"></section></div>
+  </main>
+</div>
+<div class="modal" id="modal" hidden><div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"></div></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

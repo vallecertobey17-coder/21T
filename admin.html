@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>21T Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Racing+Sans+One&family=Russo+One&family=Poppins:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<header class="adm-top">
+  <div class="wrap row">
+    <a class="brand" href="index.html"><img src="img/logo-sm.webp" alt="" width="360" height="352">21T <span>Admin</span></a><img src="img/neon-star-b.webp" alt="" style="width:34px;filter:drop-shadow(0 0 8px rgba(0,245,255,.6))">
+    <nav><a class="btn ghost sm" href="index.html">View site</a><a class="btn ghost sm" href="index.html#sample">Preview with sample content</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <p class="status" id="status" role="status">Connecting to the class database…</p>
+  <div class="layout">
+    <nav class="side" id="side" aria-label="Content sections"></nav>
+    <section class="ed" id="ed" aria-live="polite"></section>
+  </div>
+</main>
+<div class="toast-host"></div>
+<script src="data.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
