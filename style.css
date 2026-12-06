@@ -545,3 +545,6 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
   .notes { grid-template-columns: 1fr; }
 }
 @media (max-width: 360px) { .officers, .mems { grid-template-columns: 1fr; } }
+
+/* Marquee: single-line section name */
+.mq .w1 { color: var(--navy); font-size: 1.55em; letter-spacing: .08em; }
