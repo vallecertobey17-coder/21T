@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "accounts": [
+    {
+      "user": "21TAdmin1",
+      "salt": "+BEbXS/4qwBS6mIEj80e/A==",
+      "iv": "EFzpJtWPQEilmyky",
+      "ct": "anrNnu36SfonIUo350duVGVv/IIgNIInLeiM/txIS17AM2Ke9MklTUrFEuQtCTlZyZhWqNHvXzQwSvKZLkUybacfI4OnRkFkhZdlxEVeZ41YJmAZRxZ44wvXZMqezB+mmQpn1D1L2mNyPMQ6uQ==",
+      "iter": 600000,
+      "added": "2026-12-06"
+    }
+  ]
+}
