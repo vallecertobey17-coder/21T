@@ -22,7 +22,7 @@ const LISTS = {
   memories: { label: "Memories", hint: "Consented photos only. Upload a photo (or paste a link) and describe it for screen readers.",
     fields: [["title", "Title", "text", 1], ["event", "Event or category", "text"], ["term", "Semester", "text"], ["image", "Photo (upload, or paste an https:// link)", "image"], ["alt", "Photo description", "text"], ["caption", "Caption", "textarea"]] }
 };
-const CONFIG_FIELDS = [["topTitle", "Homepage top title (default: 21T Class Arcade · Enter the next level)", "text"], ["marquee1", "Arcade marquee, line 1 (default: Different players.)", "text"], ["marquee2", "Arcade marquee, line 2 (default: One party.)", "text"],
+const CONFIG_FIELDS = [["topTitle", "Homepage top title (default: 21T Class Arcade · Enter the next level)", "text"],
   ["program", "Program", "text"], ["university", "University", "text"], ["yearLevel", "Year level", "text"], ["academicYear", "Academic year", "text"], ["semester", "Semester", "text"],
   ["intro", "About text (optional; replaces the default intro)", "textarea"], ["channel", "Class contact channel", "text"], ["channelUrl", "Contact link (https://…)", "url"], ["corrections", "Who handles corrections or opt-outs", "text"], ["isOfficial", "The university authorized this site", "checkbox"]];
 const SOCIAL_FIELDS = [["label", "Label", "text", 1], ["url", "Link (https://…)", "url", 1]];
